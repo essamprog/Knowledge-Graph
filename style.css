@@ -1,0 +1,134 @@
+/* التصميم الأساسي للصفحة */
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    overflow: hidden;
+}
+
+#knowledge-graph {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* تصميم الشريط الجانبي */
+#sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 100%;
+    background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+    border-left: 2px solid #20c997;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    transform: translateX(100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 25px;
+    color: #f0f6fc;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+#sidebar.visible {
+    transform: translateX(0);
+}
+
+#close-sidebar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(45deg, #f85149, #da3633);
+    border: none;
+    color: white;
+    font-size: 20px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#close-sidebar:hover {
+    transform: scale(1.1);
+}
+
+#sidebar h3 {
+    text-align: center;
+    border-bottom: 2px solid #20c997;
+    padding: 0 0 15px 25px;
+    margin: 3px 0  25px 0;
+    font-size: 18px;
+    background: linear-gradient(45deg, #20c997, #17a2b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#paper-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: calc(100vh - 120px);
+    overflow-x: hidden;
+    padding-right: 10px;
+}
+
+#paper-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#paper-list::-webkit-scrollbar-track {
+    background: #0d1117;
+}
+
+#paper-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #20c997, #17a2b8);
+}
+
+#paper-list li {
+    background: linear-gradient(135deg, #21262d 0%, #161b22 100%);
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+#paper-list li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #20c997, #17a2b8, #007bff);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+#paper-list li:hover::before {
+    transform: translateX(0);
+}
+
+#paper-list li:hover {
+    background: linear-gradient(135deg, #30363d 0%, #21262d 100%);
+    border-color: #20c997;
+    box-shadow: 0 5px 15px rgba(32, 201, 151, 0.2);
+    transform: translateX(-5px);
+}
+
+#paper-list a {
+    display: block;
+    padding: 15px;
+    color: #f0f6fc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+#paper-list a:hover {
+    color: #20c997;
+}
